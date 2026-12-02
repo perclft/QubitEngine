@@ -448,9 +448,17 @@ target_link_libraries(qubit_engine
 # =================================================================
 # Python Bindings
 # =================================================================
+# pybind11 3 links pybind11::lto (-flto=auto -fno-fat-lto-objects) into this
+# module unless CMAKE_INTERPROCEDURAL_OPTIMIZATION is already set.
+# qubit_engine_core is a non-LTO static archive. On GCC that mix fails with
+# undefined std::__cxx11::basic_string::substr (libstdc++ extern templates
+# pulled in by AuthInterceptor / jwt-cpp). Coverage builds also cannot use
+# -fno-fat-lto-objects. Define the variable so pybind11 skips its LTO target.
+set(CMAKE_INTERPROCEDURAL_OPTIMIZATION OFF)
 pybind11_add_module(qubit_engine_module MODULE
     src/python_bindings.cpp
 )
+unset(CMAKE_INTERPROCEDURAL_OPTIMIZATION)
 set_target_properties(qubit_engine_module PROPERTIES OUTPUT_NAME "core")
 
 target_include_directories(qubit_engine_module PRIVATE src ${GENERATED_DIR})
