@@ -22,30 +22,46 @@ const STATE_LABELS: Record<number, StatusConfig> = {
 
 export default function JobsPage() {
   const [jobs, setJobs] = useState<JobStatusResult[]>([]);
-  const [isLoading, setIsLoading] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [autoRefresh, setAutoRefresh] = useState(false);
+
+  const applyResult = useCallback((res: Awaited<ReturnType<typeof listJobs>>) => {
+    if ("error" in res) {
+      setError(res.error);
+    } else {
+      setJobs(res.jobs || []);
+      setError(null);
+    }
+  }, []);
 
   const fetchJobs = useCallback(async () => {
     setIsLoading(true);
     try {
-      const res = await listJobs();
-      if ("error" in res) {
-        setError(res.error);
-      } else {
-        setJobs(res.jobs || []);
-        setError(null);
-      }
+      applyResult(await listJobs());
     } catch (e) {
       setError(e instanceof Error ? e.message : String(e));
     } finally {
       setIsLoading(false);
     }
-  }, []);
+  }, [applyResult]);
 
   useEffect(() => {
-    fetchJobs();
-  }, [fetchJobs]);
+    let active = true;
+    listJobs()
+      .then((res) => {
+        if (active) applyResult(res);
+      })
+      .catch((e) => {
+        if (active) setError(e instanceof Error ? e.message : String(e));
+      })
+      .finally(() => {
+        if (active) setIsLoading(false);
+      });
+    return () => {
+      active = false;
+    };
+  }, [applyResult]);
 
   useEffect(() => {
     if (!autoRefresh) return;
