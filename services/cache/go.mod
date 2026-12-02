@@ -2,14 +2,15 @@ module github.com/perclft/QubitEngine/services/cache
 
 go 1.25.12
 
-
 replace github.com/perclft/QubitEngine => ../..
+
+replace github.com/perclft/QubitEngine/api => ../../api
 
 require (
 	github.com/alicebob/miniredis/v2 v2.38.0
 	github.com/go-redis/redis/v8 v8.11.5
 	github.com/perclft/QubitEngine v0.0.0-00010101000000-000000000000
-	github.com/perclft/QubitEngine/api v0.0.0-00010101000000-000000000000
+	github.com/perclft/QubitEngine/api v0.0.0-20260208224746-b2f469a30b64
 	go.opentelemetry.io/contrib/instrumentation/google.golang.org/grpc/otelgrpc v0.55.0
 	go.opentelemetry.io/otel v1.43.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.30.0

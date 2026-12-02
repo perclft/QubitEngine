@@ -4,6 +4,7 @@ RUN apk add --no-cache git
 
 # Copy shared dependencies
 COPY api/ api/
+COPY pkg/ pkg/
 COPY go.mod go.sum ./
 
 # Copy service
