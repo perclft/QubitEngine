@@ -16,6 +16,13 @@ using qubit_engine::QuantumRegister;
 
 using namespace qubit_engine;
 
+namespace {
+double NormTolerance(const IQuantumBackend &backend) {
+  // Float32 machine epsilon is about 1.2e-7, so Metal needs a looser bound.
+  return backend.name() == "Metal" ? 1e-6 : 1e-12;
+}
+} // namespace
+
 TEST(QuantumTest, Initialization) {
   // Test that a 2-qubit register initializes to |00>
   QuantumRegister q(2);
@@ -60,7 +67,7 @@ TEST(QuantumTest, HadamardGate) {
   EXPECT_NEAR(state[1].imag(), 0.0, 1e-6);
 
   double norm_sq = std::norm(state[0]) + std::norm(state[1]);
-  EXPECT_NEAR(norm_sq, 1.0, 1e-12);
+  EXPECT_NEAR(norm_sq, 1.0, NormTolerance(*q.getBackend()));
 }
 
 TEST(QuantumTest, BellState) {
@@ -86,7 +93,7 @@ TEST(QuantumTest, BellState) {
 
   double norm_sq = 0.0;
   for (const auto& a : state) norm_sq += std::norm(a);
-  EXPECT_NEAR(norm_sq, 1.0, 1e-12);
+  EXPECT_NEAR(norm_sq, 1.0, NormTolerance(*q.getBackend()));
 }
 TEST(QuantumTest, ReverseCNOT) {
   // Test Control(1) -> Target(0) (Control > Target)
