@@ -164,7 +164,7 @@ if(APPLE AND ENABLE_METAL)
     
     if(NOT SKIP_METAL_SHADERS)
         # Metal Shader Compilation
-        set(METAL_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/kernels/metal/gate_kernels.metal)
+        set(METAL_SRC ${CMAKE_CURRENT_SOURCE_DIR}/src/shaders.metal)
         set(METAL_LIB_OUT ${CMAKE_CURRENT_BINARY_DIR}/default.metallib)
         
         add_custom_command(

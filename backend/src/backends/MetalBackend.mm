@@ -162,9 +162,7 @@ void MetalBackend::initializeMetal() {
   if (!library) {
     spdlog::info("MetalBackend::initializeMetal - metallib file not found, loading shaders.metal source...");
     NSArray<NSString *> *shaderFiles = @[
-      @"shaders.metal", @"gate_kernels.metal",
-      @"src/shaders.metal", @"backend/src/shaders.metal",
-      @"src/kernels/metal/gate_kernels.metal"
+      @"shaders.metal", @"src/shaders.metal", @"backend/src/shaders.metal"
     ];
     NSMutableArray<NSString *> *checkedPaths = [NSMutableArray array];
     for (NSString *dir in searchDirs) {
